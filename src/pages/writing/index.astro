@@ -1,0 +1,45 @@
+---
+import Site from '../../layouts/Site.astro';
+
+const mediumProfile = 'https://medium.com/@kumardivyanshu6955';
+const posts = [
+  {
+    title: 'Personal Finance 101 for everyone!',
+    date: '2025-03-12',
+    slug: 'personal-finance-guide-for-fresh-graduates-284f46299200',
+    description: 'A guide to personal finance and investing for fresh graduates.',
+  },
+  {
+    title: 'My Experience at Samsung R&D as an SWE Intern',
+    date: '2024-12-29',
+    slug: 'my-experience-at-samsung-r-d-as-an-swe-intern-da6acf0dc284',
+    description: 'What I worked on and learned as a software engineering intern.',
+  },
+  {
+    title: 'Resources I followed to crack JEE Advanced! Tips from IITian',
+    date: '2024-09-03',
+    slug: 'resources-i-followed-to-crack-jee-advanced-f895e3f59334',
+    description: 'The study materials I used to prepare for JEE Advanced.',
+  },
+];
+const dateFormat = new Intl.DateTimeFormat('en-IN', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+---
+<Site title="Writing" description="Read Kumar Divyanshu’s writing from his time at IIT Kharagpur.">
+  <div class="writing">
+    <h1>Writing</h1>
+    <p class="lede">I started publishing on Medium while I was in college.</p>
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li>
+          <time datetime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+          <h2><a href={`${mediumProfile}/${post.slug}`}>{post.title}</a></h2>
+          <p>{post.description}</p>
+        </li>
+      ))}
+    </ul>
+    <a href={mediumProfile}>Browse all posts on Medium</a>
+  </div>
+</Site>

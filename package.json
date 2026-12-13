@@ -1,0 +1,15 @@
+{
+  "name": "kumar-divyanshu-portfolio",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "description": "",
+  "type": "module",
+  "dependencies": {
+    "astro": "^7.3.8"
+  },
+  "private": true
+}

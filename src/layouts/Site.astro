@@ -1,0 +1,75 @@
+---
+import '../styles/site.css';
+const { title, description } = Astro.props;
+const siteName = 'Kumar Divyanshu';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = `${base}/`;
+const writing = `${base}/writing/`;
+const resume = `${base}/kumar-divyanshu-resume.pdf`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <script is:inline>
+      (() => {
+        const preference = window.matchMedia('(prefers-color-scheme: light)');
+        let savedTheme;
+        try {
+          savedTheme = localStorage.getItem('theme');
+        } catch {}
+        const root = document.documentElement;
+        root.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
+          ? savedTheme
+          : preference.matches ? 'light' : 'dark';
+      })();
+    </script>
+    <title>{title} | {siteName}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="brand" href={home}>{siteName}</a>
+      <nav aria-label="Main navigation">
+        <a href={home} aria-current={Astro.url.pathname === home ? 'page' : undefined}>Home</a>
+        <a href={writing} aria-current={Astro.url.pathname.startsWith(writing) ? 'page' : undefined}>Writing</a>
+        <a href={resume}>Resume</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" hidden>
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19" />
+          </svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 13.3A9 9 0 1 1 10.7 3.1a7 7 0 0 0 10.2 10.2Z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main id="main" class="wrap" tabindex="-1"><slot /></main>
+    <footer class="wrap footer">Kumar Divyanshu</footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+      if (toggle) {
+        const root = document.documentElement;
+        function updateLabel(button: HTMLButtonElement) {
+          const label = root.dataset.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        }
+
+        updateLabel(toggle);
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+          root.dataset.theme = theme;
+          updateLabel(toggle);
+          try {
+            localStorage.setItem('theme', theme);
+          } catch {}
+        });
+      }
+    </script>
+  </body>
+</html>
